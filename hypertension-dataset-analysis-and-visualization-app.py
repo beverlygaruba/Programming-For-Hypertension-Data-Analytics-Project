@@ -190,6 +190,9 @@ def show_hypertension_data_overview_page():
         show_factor_section(preprocessed_hypertension_data, "Alcohol_Consumption", horizontal=True)
         show_factor_section(preprocessed_hypertension_data, "Stress_Level")
 
+    with st.expander("Data Correlation Heatmap"):
+        show_correlation_heatmap(preprocessed_hypertension_data)
+
     with st.expander("Data Quality And Preprocessing"):
         show_data_quality_section(raw_hypertension_data, preprocessed_hypertension_data)
 
@@ -414,6 +417,14 @@ def show_box_by_status(preprocessed_hypertension_data, column):
                  title=f"{resolve_column_name(column)} by hypertension status",
                  labels={column: resolve_column_name(column)})
     chart.update_layout(height=400, showlegend=False)
+    st.plotly_chart(chart, use_container_width=True)
+
+def show_correlation_heatmap(preprocessed_hypertension_data):
+    columns = ["Age",  "Has_Hypertension"] + MEASUREMENTS
+    chart = px.imshow(preprocessed_hypertension_data[columns].corr().round(2), text_auto=True, aspect="auto",
+                    color_continuous_scale="RdBu_r", zmin=-1, zmax=1,
+                    title="Correlation between numeric columns")
+    chart.update_layout(height=600)
     st.plotly_chart(chart, use_container_width=True)
 
 def build_and_display_hypertension_data_page():
