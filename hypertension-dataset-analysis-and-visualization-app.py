@@ -153,7 +153,7 @@ def show_hypertension_data_overview_page():
 
     show_summary_metrics(preprocessed_hypertension_data)
 
-    with st.expander("Patients profile", expanded=True):
+    with st.expander("Patients Profile", expanded=True):
         show_chart_row(
             lambda: show_bar_chart(preprocessed_hypertension_data, "Age_Group"),
             lambda: show_pie_chart(preprocessed_hypertension_data, "Gender"),
@@ -170,7 +170,7 @@ def show_hypertension_data_overview_page():
         show_pie_chart(preprocessed_hypertension_data, "Family_History_HTN")
         st.caption(f"Share of patients who report a family history of hypertension. {DATA_NOTE}")
 
-    with st.expander("Distribution of body and blood measurements"):
+    with st.expander("Distribution Of Body And Blood Measurements"):
         show_chart_row(
             lambda: histogram_chart(preprocessed_hypertension_data, "BMI"),
             lambda: histogram_chart(preprocessed_hypertension_data, "Waist_Circumference_cm"),
@@ -184,13 +184,13 @@ def show_hypertension_data_overview_page():
             lambda: histogram_chart(preprocessed_hypertension_data, "Creatinine_mg_dL"),
         )
 
-    with st.expander("Lifestyle factors"):
+    with st.expander("Lifestyle Factors"):
         show_factor_section(preprocessed_hypertension_data, "Salt_Intake",  horizontal=True)
         show_factor_section(preprocessed_hypertension_data, "Physical_Activity")
         show_factor_section(preprocessed_hypertension_data, "Alcohol_Consumption", horizontal=True)
         show_factor_section(preprocessed_hypertension_data, "Stress_Level")
 
-    with st.expander("Data quality and preprocessing"):
+    with st.expander("Data Quality And Preprocessing"):
         show_data_quality_section(raw_hypertension_data, preprocessed_hypertension_data)
 
 
@@ -390,13 +390,31 @@ def show_hypertension_and_age_correlation_page():
     show_bp_category_and_age_visualization(preprocessed_hypertension_data)
     show_age_blood_and_body_measurement_visualization(preprocessed_hypertension_data)
 
+
+def show_distribution_by_status(preprocessed_hypertension_data, column):
+    chart = px.histogram(preprocessed_hypertension_data, x=column, color="Hypertension", nbins=30, barmode="overlay",
+                       opacity=0.6, histnorm="percent", color_discrete_map=HTN_COLORS,
+                       category_orders={"Hypertension": ["No", "Yes"]},
+                       title=f"{resolve_column_name(column)}: with vs without hypertension",
+                       labels={column: resolve_column_name(column)})
+    chart.update_layout(height=400, yaxis_title="% of group")
+    st.plotly_chart(chart, use_container_width=True)
+
+
+def show_box_by_status(preprocessed_hypertension_data, column):
+    chart = px.box(preprocessed_hypertension_data, x="Hypertension", y=column, color="Hypertension",
+                 color_discrete_map=HTN_COLORS, category_orders={"Hypertension": ["No", "Yes"]},
+                 title=f"{resolve_column_name(column)} by hypertension status",
+                 labels={column: resolve_column_name(column)})
+    chart.update_layout(height=400, showlegend=False)
+    st.plotly_chart(chart, use_container_width=True)
+
 def build_and_display_hypertension_data_page():
     sections = st.navigation([
         st.Page(show_hypertension_data_overview_page, title="Data overview"),
         st.Page(show_hypertension_and_age_correlation_page, title="Data Visualization"),
     ])
     sections.run()
-
 
 
 if __name__ == '__main__':
