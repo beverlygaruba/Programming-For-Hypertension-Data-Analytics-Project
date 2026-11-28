@@ -389,7 +389,14 @@ def show_hypertension_and_age_correlation_page():
     st.plotly_chart(chart_hypertension_rises_with_age(preprocessed_hypertension_data))
     show_bp_category_and_age_visualization(preprocessed_hypertension_data)
     show_age_blood_and_body_measurement_visualization(preprocessed_hypertension_data)
+    show_box_plot_hypertension_distribution(preprocessed_hypertension_data)
 
+def show_box_plot_hypertension_distribution(preprocessed_hypertension_data):
+    measure = st.selectbox("Measurement", ["Age"] + MEASUREMENTS, format_func=resolve_column_name)
+    show_chart_row(
+        lambda: show_distribution_by_status(preprocessed_hypertension_data, measure),
+        lambda: show_box_by_status(preprocessed_hypertension_data, measure),
+    )
 
 def show_distribution_by_status(preprocessed_hypertension_data, column):
     chart = px.histogram(preprocessed_hypertension_data, x=column, color="Hypertension", nbins=30, barmode="overlay",
