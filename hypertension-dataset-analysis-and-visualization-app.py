@@ -352,7 +352,7 @@ def chart_hypertension_rises_with_age(df):
     return fig
 
 def show_bp_category_and_age_visualization(preprocessed_hypertension_data):
-    st.subheader("BP categories by age group")
+    st.subheader("RQ1: How do hypertension rates and severity change with age")
     choice = st.selectbox("Age group (years)", ["All ages"] + AGE_LABELS, index=4)
 
     if choice == "All ages":
@@ -368,7 +368,7 @@ def show_bp_category_and_age_visualization(preprocessed_hypertension_data):
 
 
 def show_age_blood_and_body_measurement_visualization(preprocessed_hypertension_data):
-    st.subheader("Body and blood measurements by age")
+    st.subheader("RQ2: Do body and blood measurements differ between patients with and without hypertension, even at the same age")
     measure = st.selectbox("Measurement", MEASUREMENTS, index=6, format_func=resolve_column_name)
     left, right = st.columns([3, 1])
     left.plotly_chart(chart_age_and_measurement(preprocessed_hypertension_data, measure))
