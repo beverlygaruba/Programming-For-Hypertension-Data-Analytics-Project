@@ -352,6 +352,7 @@ def chart_hypertension_rises_with_age(df):
     return fig
 
 def show_bp_category_and_age_visualization(preprocessed_hypertension_data):
+    st.subheader("BP categories by age group")
     choice = st.selectbox("Age group (years)", ["All ages"] + AGE_LABELS, index=4)
 
     if choice == "All ages":
