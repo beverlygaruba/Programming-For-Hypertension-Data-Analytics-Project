@@ -386,7 +386,7 @@ def chart_age_and_measurement(preprocessed_hypertension_data, measure):
                    labels={"Age_Group": "Age group (years)", measure: "Average " + resolve_column_name(measure)})
 
 
-def show_hypertension_and_age_correlation_page():
+def show_hypertension_data_visualization_page():
     st.subheader("Data Visualization")
     raw_hypertension_data, preprocessed_hypertension_data = load_and_preprocess_hypertension_data()
     st.plotly_chart(chart_hypertension_rises_with_age(preprocessed_hypertension_data))
@@ -430,7 +430,7 @@ def show_correlation_heatmap(preprocessed_hypertension_data):
 def build_and_display_hypertension_data_page():
     sections = st.navigation([
         st.Page(show_hypertension_data_overview_page, title="Data overview"),
-        st.Page(show_hypertension_and_age_correlation_page, title="Data Visualization"),
+        st.Page(show_hypertension_data_visualization_page, title="Data Visualization"),
     ])
     sections.run()
 
