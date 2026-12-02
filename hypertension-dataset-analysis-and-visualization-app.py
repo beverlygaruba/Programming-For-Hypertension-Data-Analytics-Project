@@ -193,6 +193,9 @@ def show_hypertension_data_overview_page():
     with st.expander("Data Correlation Heatmap"):
         show_correlation_heatmap(preprocessed_hypertension_data)
 
+    with st.expander("Relationship Between Pulse Pressure and Mean Arterial Pressure"):
+        plot_pulse_pressure_against_mean_arterial_pressure(preprocessed_hypertension_data)
+
     with st.expander("Data Quality And Preprocessing"):
         show_data_quality_section(raw_hypertension_data, preprocessed_hypertension_data)
 
@@ -425,6 +428,18 @@ def show_correlation_heatmap(preprocessed_hypertension_data):
     chart = px.imshow(preprocessed_hypertension_data[columns].corr().round(2), text_auto=True, aspect="auto",
                     color_continuous_scale="RdBu_r", zmin=-1, zmax=1,
                     title="Correlation between numeric columns")
+    chart.update_layout(height=600)
+    st.plotly_chart(chart, use_container_width=True)
+
+
+def plot_pulse_pressure_against_mean_arterial_pressure(preprocessed_hypertension_data):
+
+    chart = px.scatter(
+        preprocessed_hypertension_data, x="Pulse_Pressure",y="Mean_Arterial_Pressure",
+        color="Hypertension", hover_data=[ "Age","Systolic_BP_mmHg","Diastolic_BP_mmHg"],
+        title="Pulse Pressure vs Mean Arterial Pressure",
+        color_discrete_map={"Yes": "#E45756", "No": "#2E86AB"}
+    )
     chart.update_layout(height=600)
     st.plotly_chart(chart, use_container_width=True)
 
