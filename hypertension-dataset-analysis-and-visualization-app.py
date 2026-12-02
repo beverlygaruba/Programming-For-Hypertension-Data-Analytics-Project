@@ -396,32 +396,27 @@ def show_hypertension_data_visualization_page():
     st.plotly_chart(chart_hypertension_rises_with_age(preprocessed_hypertension_data))
     show_bp_category_and_age_visualization(preprocessed_hypertension_data)
     show_age_blood_and_body_measurement_visualization(preprocessed_hypertension_data)
-    show_box_plot_hypertension_distribution(preprocessed_hypertension_data)
+    show_lifestyle_chart(preprocessed_hypertension_data)
 
-def show_box_plot_hypertension_distribution(preprocessed_hypertension_data):
-    measure = st.selectbox("Measurement", ["Age"] + MEASUREMENTS, format_func=resolve_column_name)
-    show_chart_row(
-        lambda: show_distribution_by_status(preprocessed_hypertension_data, measure),
-        lambda: show_box_by_status(preprocessed_hypertension_data, measure),
-    )
 
-def show_distribution_by_status(preprocessed_hypertension_data, column):
-    chart = px.histogram(preprocessed_hypertension_data, x=column, color="Hypertension", nbins=30, barmode="overlay",
-                       opacity=0.6, histnorm="percent", color_discrete_map=HTN_COLORS,
-                       category_orders={"Hypertension": ["No", "Yes"]},
-                       title=f"{resolve_column_name(column)}: with vs without hypertension",
-                       labels={column: resolve_column_name(column)})
-    chart.update_layout(height=400, yaxis_title="% of group")
+def show_lifestyle_chart(preprocessed_hypertension_data):
+    st.subheader("RQ3: Is hypertension more common among people with less healthy lifestyle habits")
+    factor = st.selectbox("Lifestyle factor",
+                          ["Salt_Intake", "Physical_Activity", "Alcohol_Consumption",
+                           "Smoking_Status", "Stress_Level"],
+                          format_func=resolve_column_name)
+
+    order = [x for x in FEATURE_CATEGORY_ORDER[factor] if x != "Unknown"]
+    rates = (preprocessed_hypertension_data.groupby(factor)["Has_Hypertension"].mean() * 100).reindex(order).round(1)
+
+    chart = px.bar(x=rates.index, y=rates.values, text=rates.values,
+                   color_discrete_sequence=[HTN_COLORS["Yes"]],
+                   title=f"Hypertension rate by {resolve_column_name(factor).lower()}",
+                   labels={"x": resolve_column_name(factor), "y": "Patients with hypertension (%)"})
+    chart.update_layout(height=400, yaxis_range=[0, 100])
     st.plotly_chart(chart, use_container_width=True)
+    st.write("")
 
-
-def show_box_by_status(preprocessed_hypertension_data, column):
-    chart = px.box(preprocessed_hypertension_data, x="Hypertension", y=column, color="Hypertension",
-                 color_discrete_map=HTN_COLORS, category_orders={"Hypertension": ["No", "Yes"]},
-                 title=f"{resolve_column_name(column)} by hypertension status",
-                 labels={column: resolve_column_name(column)})
-    chart.update_layout(height=400, showlegend=False)
-    st.plotly_chart(chart, use_container_width=True)
 
 def show_correlation_heatmap(preprocessed_hypertension_data):
     columns = ["Age",  "Has_Hypertension"] + MEASUREMENTS
