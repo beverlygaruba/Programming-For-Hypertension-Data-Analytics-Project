@@ -158,14 +158,11 @@ def show_hypertension_data_overview_page():
             lambda: show_bar_chart(preprocessed_hypertension_data, "Age_Group"),
             lambda: show_pie_chart(preprocessed_hypertension_data, "Gender"),
         )
-        describe_distribution(preprocessed_hypertension_data, "Age_Group")
-        describe_distribution(preprocessed_hypertension_data, "Gender")
 
         show_chart_row(
             lambda: chart_share_with_hypertension(preprocessed_hypertension_data),
             lambda: chart_patients_by_bp_category(preprocessed_hypertension_data),
         )
-        st.caption(f"Number of patients in each blood pressure category, from normal to stage 2 hypertension. {DATA_NOTE}")
 
         show_pie_chart(preprocessed_hypertension_data, "Family_History_HTN")
 
@@ -246,17 +243,6 @@ def show_summary_metrics(preprocessed_hypertension_data):
     col4.metric("Patients with hypertension", f"{with_htn / total:.1%}")
 
 
-def describe_hypertension_split(preprocessed_hypertension_data, column):
-    rates = preprocessed_hypertension_data.groupby(column)["Has_Hypertension"].mean() * 100
-    rates = rates.drop("Unknown", errors="ignore").dropna()
-    highest, lowest = rates.idxmax(), rates.idxmin()
-    st.caption(
-        f"Hypertension is most common in the **{highest}** group ({rates[highest]:.1f}%) "
-        f"and least common in the **{lowest}** group ({rates[lowest]:.1f}%) "
-        f"for {resolve_column_name(column).lower()}. {DATA_NOTE}"
-    )
-    
-
 def describe_distribution(preprocessed_hypertension_data, column):
     shares = preprocessed_hypertension_data[column].value_counts(normalize=True) * 100
     top = shares.idxmax()
@@ -296,7 +282,6 @@ def show_factor_section(preprocessed_hypertension_data, column, horizontal=False
         lambda: show_bar_chart(preprocessed_hypertension_data, column, horizontal),
         lambda: show_hypertension_split(preprocessed_hypertension_data, column),
     )
-    describe_hypertension_split(preprocessed_hypertension_data, column)
 
 def chart_share_with_hypertension(df):
     share = df["Hypertension"].map({"No": "No hypertension", "Yes": "Hypertension"})
