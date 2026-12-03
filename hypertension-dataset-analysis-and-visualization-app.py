@@ -168,7 +168,12 @@ def show_hypertension_data_overview_page():
         st.caption(f"Number of patients in each blood pressure category, from normal to stage 2 hypertension. {DATA_NOTE}")
 
         show_pie_chart(preprocessed_hypertension_data, "Family_History_HTN")
-        st.caption(f"Share of patients who report a family history of hypertension. {DATA_NOTE}")
+
+        st.caption(
+            "Together these charts describe who is in the cohort, a balanced mix of women and men aged 18 to 89, "
+            "with 35.0% having hypertension and just over half in the Normal blood pressure category."
+            f" Many patients are overweight, so results may not apply to the general population. {DATA_NOTE}"
+        )
 
     with st.expander("Distribution Of Body And Blood Measurements"):
         show_chart_row(
@@ -183,18 +188,42 @@ def show_hypertension_data_overview_page():
             lambda: histogram_chart(preprocessed_hypertension_data, "Cholesterol_mg_dL"),
             lambda: histogram_chart(preprocessed_hypertension_data, "Creatinine_mg_dL"),
         )
+        st.caption(
+            "These histograms show how each body and blood measurement is spread across patients. "
+            f"They help us spot unusual readings before we compare patients with and without high blood pressure.. {DATA_NOTE}"
+        )
 
     with st.expander("Lifestyle Factors"):
         show_factor_section(preprocessed_hypertension_data, "Salt_Intake",  horizontal=True)
         show_factor_section(preprocessed_hypertension_data, "Physical_Activity")
         show_factor_section(preprocessed_hypertension_data, "Alcohol_Consumption", horizontal=True)
         show_factor_section(preprocessed_hypertension_data, "Stress_Level")
+        st.caption(
+            "For each lifestyle factor, the left chart counts patients at each level and the right chart shows the "
+            "share with hypertension. High blood pressure is more common among people who eat more salt, move less "
+            "or drink more. Stress seems to matter mainly at the highest levels.  "
+            f"{DATA_NOTE}"
+        )
+
 
     with st.expander("Data Correlation Heatmap"):
         show_correlation_heatmap(preprocessed_hypertension_data)
+        st.caption(
+            "This grid shows how closely two things move together, the darker the colour, the stronger the link. "
+            "Age and waist size are the most closely linked to high blood pressure, but none of them explains it "
+            "alone. The blood pressure readings themselves show strong links because they are what we use to "
+            "decide who has high blood pressure."
+            f" {DATA_NOTE}"
+        )
 
     with st.expander("Relationship Between Pulse Pressure and Mean Arterial Pressure"):
         plot_pulse_pressure_against_mean_arterial_pressure(preprocessed_hypertension_data)
+        st.caption(
+            "Each dot is a patient. Patients with high blood pressure sit higher up, meaning their overall blood "
+            "pressure is higher, and some also have a bigger gap between the top and bottom blood pressure "
+            "numbers. Both measures come from the same two readings, so they naturally move together."
+            f" {DATA_NOTE}"
+        )
 
     with st.expander("Data Quality And Preprocessing"):
         show_data_quality_section(raw_hypertension_data, preprocessed_hypertension_data)
