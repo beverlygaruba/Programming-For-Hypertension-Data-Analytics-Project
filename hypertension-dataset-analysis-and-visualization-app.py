@@ -190,7 +190,7 @@ def show_hypertension_data_overview_page():
         )
         st.caption(
             "These histograms show how each body and blood measurement is spread across patients. "
-            f"They help us spot unusual readings before we compare patients with and without high blood pressure.. {DATA_NOTE}"
+            f"They help us spot unusual readings before we compare patients with and without high blood pressure. {DATA_NOTE}"
         )
 
     with st.expander("Lifestyle Factors"):
@@ -398,6 +398,13 @@ def show_bp_category_and_age_visualization(preprocessed_hypertension_data):
     c.metric("All patients", f"{preprocessed_hypertension_data['Has_Hypertension'].mean() * 100:.1f}%")
     chart_patients_by_bp_category(group)
 
+    st.caption(
+        "How serious blood pressure is in the chosen age group. Younger patients mostly have normal readings, "
+        "while older patients are much more likely to have the most serious level (Stage 2). "
+        f" {DATA_NOTE}"
+    )
+    st.write("")
+
 
 def show_age_blood_and_body_measurement_visualization(preprocessed_hypertension_data):
     st.subheader("RQ2: Do body and blood measurements differ between patients with and without hypertension, even at the same age")
@@ -406,6 +413,13 @@ def show_age_blood_and_body_measurement_visualization(preprocessed_hypertension_
     left.plotly_chart(chart_age_and_measurement(preprocessed_hypertension_data, measure))
     right.metric("Correlation with age", f"{preprocessed_hypertension_data['Age'].corr(preprocessed_hypertension_data[measure]):.2f}")
     right.caption("+1 means it rises steadily with age, -1 means it falls, 0 means no straight-line link.")
+    st.caption(
+        "Each line shows the average of the chosen measurement as patients get older, with and without high "
+        "blood pressure. Patients with high blood pressure tend to have higher blood sugar and body weight "
+        "(BMI) at every age, while creatinine (a kidney marker) mainly rises with age. Blood pressure numbers "
+        "always differ between the two groups because they decide who is in each group."
+        f" {DATA_NOTE}"
+    )
     st.write("")
 
 
@@ -444,6 +458,11 @@ def show_lifestyle_chart(preprocessed_hypertension_data):
                    labels={"x": resolve_column_name(factor), "y": "Patients with hypertension (%)"})
     chart.update_layout(height=400, yaxis_range=[0, 100])
     st.plotly_chart(chart, use_container_width=True)
+    st.caption(
+        "The percentage of patients with high blood pressure at each level of the lifestyle habit you choose. "
+        " This chart does not account for age, so part of the pattern may simply be older patients."
+        f" {DATA_NOTE}"
+    )
     st.write("")
 
 
